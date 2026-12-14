@@ -118,6 +118,21 @@ All contracts are verified on Basescan and Sourcify.
 
 Accepted tokens: cUSD, Circle test [USDC](https://sepolia.basescan.org/address/0x036CbD53842c5426634e7929541eC2318f3dCF7e) and [EURC](https://sepolia.basescan.org/address/0x808456652fdb597867f38412077A9182bf77359F). Protocol fee: 0.5%. The demo store is merchant [`0x0389…5f72`](https://sepolia.basescan.org/address/0x038927c2c42A905F71Ad78244dEe42c1af345f72); its invoices are signed by the backend key [`0xd58B…0A9F`](https://sepolia.basescan.org/address/0xd58Bc8139460440C2aAAfD3635C0A071705f0A9F).
 
+### End to end on-chain
+
+Every flow of the gateway, run from the live dApp:
+
+| Step | Transaction |
+|---|---|
+| Customer buys from the demo store (permit + pay, one transaction) | [`0x613599f9…4663`](https://sepolia.basescan.org/tx/0x613599f9bf43865d74813646908250200df08b3907c3c23730fc4d5bd09a4663) |
+| A new merchant registers "Amirsadegh Studio" | [`0x54097b4f…c69f`](https://sepolia.basescan.org/tx/0x54097b4fbfd776ffcabbb87056fec29c58a69afe9a413bb0ace836b9642cc69f) |
+| Customer pays the merchant's payment link (20 cUSD, Invoice #1001) | [`0xbe4282ed…3897`](https://sepolia.basescan.org/tx/0xbe4282ed8db82adc0706c75ab1c9d3de756033150de9c1ddf97327d711f43897) |
+| Merchant refunds 5 cUSD of it | [`0x174ab49b…0eb4`](https://sepolia.basescan.org/tx/0x174ab49bc4d9e3b65be3d3ed9326d344a17fd9c5fa3088a2e1e53f36d6400eb4) |
+| Merchant withdraws the rest (14.90 cUSD) to its payout address | [`0xd9eb0472…236d`](https://sepolia.basescan.org/tx/0xd9eb0472bd7913cbc07dd233906148a539d3b1ab5cc6c6afb36ea5cd867a236d) |
+| Merchant cancels an unpaid link (Invoice #1002) | [`0xad4c2909…b7be`](https://sepolia.basescan.org/tx/0xad4c29097dba38739b0798d7520eebea16dd1338473cfdeeaf8aa8998c3db7be) |
+
+The demo store's server then confirmed the first order with `isPaid` and issued its licence key. Balances add up: 20 paid, 0.10 fee (0.5%), 5 refunded, 14.90 withdrawn.
+
 ## Security notes
 
 - Built on audited OpenZeppelin 5 modules (`EIP712`, `SignatureChecker`, `SafeERC20`, `Ownable2Step`, `Pausable`, `ReentrancyGuard`, `ERC20Permit`).

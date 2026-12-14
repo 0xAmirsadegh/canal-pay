@@ -181,8 +181,22 @@ function CheckoutCard({ link }: { link: PaymentLink }) {
             </dd>
           </div>
           <div>
-            <dt>{expired ? "Expired" : "Expires in"}</dt>
-            <dd>{expired ? dateTime(link.expiresAt) : duration(link.expiresAt - now)}</dd>
+            {paid ? (
+              <>
+                <dt>Status</dt>
+                <dd className="ok">Paid</dd>
+              </>
+            ) : cancelled ? (
+              <>
+                <dt>Status</dt>
+                <dd className="bad">Cancelled</dd>
+              </>
+            ) : (
+              <>
+                <dt>{expired ? "Expired" : "Expires in"}</dt>
+                <dd>{expired ? dateTime(link.expiresAt) : duration(link.expiresAt - now)}</dd>
+              </>
+            )}
           </div>
           <div className="wide">
             <dt>Signed invoice</dt>
