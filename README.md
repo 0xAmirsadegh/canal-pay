@@ -108,7 +108,15 @@ forge script script/Deploy.s.sol --rpc-url base_sepolia \
 
 ## Deployments (Base Sepolia)
 
-_Filled in after deployment._
+All contracts are verified on Basescan and Sourcify.
+
+| Contract | Address |
+|---|---|
+| CanalGateway | [`0x66F2850C26AA199FE166210bD39De80D1E2461C0`](https://sepolia.basescan.org/address/0x66F2850C26AA199FE166210bD39De80D1E2461C0#code) |
+| CanalUSD (cUSD) | [`0x190F1B0200b7aC3a288E5bA24F021F7F71640e5D`](https://sepolia.basescan.org/address/0x190F1B0200b7aC3a288E5bA24F021F7F71640e5D#code) |
+| CanalFaucet | [`0x03120f69aa720Ae74d5d2243BeBAa0cC2D0f5d3D`](https://sepolia.basescan.org/address/0x03120f69aa720Ae74d5d2243BeBAa0cC2D0f5d3D#code) |
+
+Accepted tokens: cUSD, Circle test [USDC](https://sepolia.basescan.org/address/0x036CbD53842c5426634e7929541eC2318f3dCF7e) and [EURC](https://sepolia.basescan.org/address/0x808456652fdb597867f38412077A9182bf77359F). Protocol fee: 0.5%. The demo store is merchant [`0x0389…5f72`](https://sepolia.basescan.org/address/0x038927c2c42A905F71Ad78244dEe42c1af345f72); its invoices are signed by the backend key [`0xd58B…0A9F`](https://sepolia.basescan.org/address/0xd58Bc8139460440C2aAAfD3635C0A071705f0A9F).
 
 ## Security notes
 

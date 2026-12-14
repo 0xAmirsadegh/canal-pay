@@ -11,9 +11,9 @@ export const ZERO: Address = "0x0000000000000000000000000000000000000000";
 
 /** Base Sepolia deployment (see the README's Deployments table). */
 export const ADDRESSES: Record<"usd" | "gateway" | "faucet", Address> = {
-  usd: ZERO,
-  gateway: ZERO,
-  faucet: ZERO,
+  usd: "0x190F1B0200b7aC3a288E5bA24F021F7F71640e5D",
+  gateway: "0x66F2850C26AA199FE166210bD39De80D1E2461C0",
+  faucet: "0x03120f69aa720Ae74d5d2243BeBAa0cC2D0f5d3D",
 };
 
 /** The deployer runs the demo store; its invoices are signed by the backend (see netlify/functions). */
